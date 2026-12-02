@@ -14,5 +14,7 @@ public interface IVehicule {
     Vehicule assignToEquipement(Long idVehicule , Long idEquipement);
     Vehicule UnassignToEquipements(Long idVehicule , Long idEquipement);
     Vehicule UnassignToAgence(Long idVehicule , Long idAgence);
+    Vehicule assignToReservation(Long idVehicule , Long idReservation);
+    Vehicule UnassignToReservation(Long idVehicule , Long idReservation);
 
 }

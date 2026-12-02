@@ -36,5 +36,7 @@ public class Vehicule {
    @ManyToMany
     Set<Equipement> equipements = new HashSet<>();
     @OneToMany(mappedBy = "vehicule")
-    Set<Reservation> reservations;
+    Set<Reservation> reservations = new HashSet<>();
+
+
 }

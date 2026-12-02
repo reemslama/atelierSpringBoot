@@ -6,9 +6,11 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.repository.IAgenceRepository;
 import tn.esprit.autoloc.repository.IEquipementRepository;
+import tn.esprit.autoloc.repository.IReservationRepository;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
 import tn.esprit.autoloc.service.IVehicule;
 
@@ -19,6 +21,7 @@ public class VehiculeServices implements IVehicule {
     private final IVehiculeRepository iVehiculeRepository;// bel final
     private final IAgenceRepository iAgenceRepository;
     private  final IEquipementRepository iEquipementRepository;
+    private  final IReservationRepository iReservationRepository;
 
     @Override
     public Vehicule addVehicule(Vehicule vehicule) {
@@ -76,6 +79,22 @@ public class VehiculeServices implements IVehicule {
         Agence agence= iAgenceRepository.findById(idAgence).orElseThrow(()-> new EntityNotFoundException("agence not found"));
         //Déaffectation
         vehicule.setAgence(null);
+        return iVehiculeRepository.save(vehicule);
+    }
+    @Override
+    public Vehicule assignToReservation(Long idVehicule, Long idReservation) {
+        Vehicule vehicule = getById(idVehicule);
+        Reservation reservation = iReservationRepository.findById(idReservation).orElseThrow(()-> new EntityNotFoundException("Reservation not found"));
+        vehicule.getReservations().add(reservation);
+        return iVehiculeRepository.save(vehicule);
+    }
+
+    @Override
+    public Vehicule UnassignToReservation(Long idVehicule, Long idReservation) {
+        Vehicule vehicule = getById(idVehicule);
+        Reservation reservation = iReservationRepository.findById(idReservation).orElseThrow(()-> new EntityNotFoundException("Reservation not found"));
+        //Déaffectation
+        vehicule.setReservations(null);
         return iVehiculeRepository.save(vehicule);
     }
 

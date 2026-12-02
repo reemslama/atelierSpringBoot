@@ -87,6 +87,13 @@ public class VehiculeRestController {
 
         return iVehicule.UnassignToAgence(idVehicule, idAgence);
     }
-
+    @PutMapping("/assignToReservation/{idVehicule}/{idReservation}")
+    Vehicule assignToReservation(@PathVariable("idVehicule") Long idVehicule,@PathVariable("idReservation") Long idReservation){
+        return iVehicule.assignToReservation(idVehicule, idReservation);
+    }
+    @PutMapping("/unassign/{idVehicule}/{idReservation}")
+    Vehicule unassignToReservation(@PathVariable("idVehicule") Long idVehicule,@PathVariable("idReservation") Long idReservation){
+        return iVehicule.UnassignToReservation(idVehicule,idReservation);
+    }
 
 }
