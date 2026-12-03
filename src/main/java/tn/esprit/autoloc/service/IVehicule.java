@@ -1,7 +1,10 @@
 package tn.esprit.autoloc.service;
 
+import tn.esprit.autoloc.DTO.VehiculeDTO;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface IVehicule {
@@ -16,5 +19,9 @@ public interface IVehicule {
     Vehicule UnassignToAgence(Long idVehicule , Long idAgence);
     Vehicule assignToReservation(Long idVehicule , Long idReservation);
     Vehicule UnassignToReservation(Long idVehicule , Long idReservation);
+    VehiculeDTO getVehiculeID(Long id);
+    VehiculeDTO addVehicule(VehiculeDTO dto);
+    List<Vehicule> getVehiculeParCategorie(CategorieVehicule categorie);
+    List<Vehicule> getVehiculeParCatAndTarif(CategorieVehicule categorie , BigDecimal min , BigDecimal max);
 
 }

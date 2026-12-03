@@ -3,12 +3,16 @@ package tn.esprit.autoloc.web.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+import tn.esprit.autoloc.DTO.VehiculeDTO;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.service.IVehicule;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Tag(name = "VéhiculesRim", description = "Gestion : Véhicule")
@@ -95,5 +99,22 @@ public class VehiculeRestController {
     Vehicule unassignToReservation(@PathVariable("idVehicule") Long idVehicule,@PathVariable("idReservation") Long idReservation){
         return iVehicule.UnassignToReservation(idVehicule,idReservation);
     }
+    @GetMapping("addDTO")
+    VehiculeDTO createVehicule(@Valid @PathVariable VehiculeDTO dto){
+        return iVehicule.addVehicule(dto);
+    }
+    @GetMapping("Getv/{idVehicule}")
+    VehiculeDTO afficherVehiculeID( @PathVariable Long idVehicule){
+        return iVehicule.getVehiculeID(idVehicule);
+    }
+    @GetMapping("ListByCategorie/'{categorie}'")
+    public List<Vehicule> getVehiculeParCategorie(@PathVariable CategorieVehicule categorie) {
+        return iVehicule.getVehiculeParCategorie(categorie);
+    }
+    @GetMapping("ListByCategorieAndTarif/{categorie}/{min}/{max}")
+    public List<Vehicule> afficherVehiculeCatTarif(@PathVariable CategorieVehicule categorie , BigDecimal min ,BigDecimal max) {
+        return iVehicule.getVehiculeParCatAndTarif(categorie,min,max);
+    }
+
 
 }
