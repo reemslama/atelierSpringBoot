@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.service.IReservation;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Tag(name = "ReservationRim", description = "Gestion : Reservation")
@@ -59,5 +60,9 @@ public class ReservationRestController {
     @GetMapping("/getAll")
     public List<Reservation> afficherReservations() {
         return iReservation.findAll();
+    }
+    @GetMapping("/getPardate/{date}")
+    List<Reservation> afficherParDate(@PathVariable LocalDate date){
+        return iReservation.getResParDate(date);
     }
 }

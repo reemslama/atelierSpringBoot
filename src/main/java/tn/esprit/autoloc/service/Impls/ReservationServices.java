@@ -9,6 +9,7 @@ import tn.esprit.autoloc.repository.IReservationRepository;
 import tn.esprit.autoloc.repository.IReservationRepository;
 import tn.esprit.autoloc.service.IReservation;
 
+import java.time.LocalDate;
 import java.util.List;
 @Service
 @RequiredArgsConstructor
@@ -37,5 +38,10 @@ public class ReservationServices implements IReservation {
     @Override
     public List<Reservation> findAll() {
         return iReservationRepository.findAll();
+    }
+
+    @Override
+    public List<Reservation> getResParDate(LocalDate date) {
+        return  iReservationRepository.afficherLesReservationsParDate(date);
     }
 }
