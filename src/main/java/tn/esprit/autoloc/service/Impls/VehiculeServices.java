@@ -106,7 +106,7 @@ public class VehiculeServices implements IVehicule {
     }@Override
     public VehiculeDTO getVehiculeID(Long id) {
         Vehicule vehicule = iVehiculeRepository.findById(id).orElseThrow(null);
-       return vehiculeMapper.toDto(vehicule);
+        return vehiculeMapper.toDto(vehicule);
     }@Override
     public VehiculeDTO addVehicule(VehiculeDTO dto) {
         Agence agence = iAgenceRepository.findByNom(dto.getNomAgence()).orElseThrow(()-> new EntityNotFoundException("Agence not found"));

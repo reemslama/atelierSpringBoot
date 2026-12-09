@@ -99,8 +99,8 @@ public class VehiculeRestController {
     Vehicule unassignToReservation(@PathVariable("idVehicule") Long idVehicule,@PathVariable("idReservation") Long idReservation){
         return iVehicule.UnassignToReservation(idVehicule,idReservation);
     }
-    @GetMapping("addDTO")
-    VehiculeDTO createVehicule(@Valid @PathVariable VehiculeDTO dto){
+    @PostMapping("/addDTO")
+    public VehiculeDTO createVehiculeDTO(@Valid @RequestBody VehiculeDTO dto) {
         return iVehicule.addVehicule(dto);
     }
     @GetMapping("Getv/{idVehicule}")
