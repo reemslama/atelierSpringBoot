@@ -11,7 +11,9 @@ import java.util.Locale;
 
 public interface IReservationRepository extends JpaRepository<Reservation,Long> {
     List<Reservation> findByClientEmail(String email);
-
+    //bch nesmael class naml instanciation (new) par exeple hne reservation hya class ili hya res
     @Query("SELECT res FROM Reservation res WHERE res.dateDebut < :date")
     List<Reservation> afficherLesReservationsParDate(LocalDate date);
+
+
 }

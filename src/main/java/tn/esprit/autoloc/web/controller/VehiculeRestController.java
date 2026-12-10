@@ -115,6 +115,10 @@ public class VehiculeRestController {
     public List<Vehicule> afficherVehiculeCatTarif(@PathVariable CategorieVehicule categorie , BigDecimal min ,BigDecimal max) {
         return iVehicule.getVehiculeParCatAndTarif(categorie,min,max);
     }
+    @GetMapping("/ListerVehiculesRes/{Email}")
+    List<Vehicule> listerVehiculeRes(@PathVariable String Email){
+        return iVehicule.ListesVehiculesReserves(Email);
+    }
 
 
 }

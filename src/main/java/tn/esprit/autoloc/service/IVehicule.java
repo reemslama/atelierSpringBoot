@@ -23,5 +23,8 @@ public interface IVehicule {
     VehiculeDTO addVehicule(VehiculeDTO dto);
     List<Vehicule> getVehiculeParCategorie(CategorieVehicule categorie);
     List<Vehicule> getVehiculeParCatAndTarif(CategorieVehicule categorie , BigDecimal min , BigDecimal max);
+    List<Vehicule> ListesVehiculesReserves(String Email);
+    //une methoode qui est planifiee pas de type input/output donc void
+    void  alert();
 
 }

@@ -3,6 +3,8 @@ package tn.esprit.autoloc.service.Impls;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -20,6 +22,7 @@ import tn.esprit.autoloc.service.IVehicule;
 
 import java.math.BigDecimal;
 import java.util.List;
+@Slf4j //on void la permission pour afficher des choses au log (tracabilité)
 @Service
 @RequiredArgsConstructor // injecter la dépondance (le whiling )
 public class VehiculeServices implements IVehicule {
@@ -123,6 +126,17 @@ public class VehiculeServices implements IVehicule {
         return iVehiculeRepository.findByCategorieAndTarifJournalierBetween(categorie , min , max) ;
     }
 
+    @Override
+    public List<Vehicule> ListesVehiculesReserves(String Email) {
+        return iVehiculeRepository.afficherVehiculeReserves(Email);
+    }
+
+    @Override
+    //@Scheduled(fixedRate = 60000) //methode planifier 1min = 60000
+    @Scheduled(cron = "* * * * * * ")
+    public void alert() {
+        log.info("alert planifiée");
+    }
 
 
 }
