@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import tn.esprit.autoloc.DTO.VehiculeDTO;
@@ -22,6 +23,7 @@ import tn.esprit.autoloc.service.IVehicule;
 
 import java.math.BigDecimal;
 import java.util.List;
+//simple loging f for java
 @Slf4j //on void la permission pour afficher des choses au log (tracabilité)
 @Service
 @RequiredArgsConstructor // injecter la dépondance (le whiling )
@@ -54,11 +56,13 @@ public class VehiculeServices implements IVehicule {
     }
 
     @Override
+    @Transactional(readOnly = true) //opration de mahma ysir ma tmeslich base
     public List<Vehicule> findAll() {
         return iVehiculeRepository.findAll();
     }
 
     @Override
+    @Transactional
     public Vehicule assignToAgence(Long idVehicule, Long idAgence) {
         Vehicule vehicule = getById(idVehicule);
         Agence agence= iAgenceRepository.findById(idAgence).orElseThrow(()-> new EntityNotFoundException("agence not found"));
@@ -133,7 +137,8 @@ public class VehiculeServices implements IVehicule {
 
     @Override
     //@Scheduled(fixedRate = 60000) //methode planifier 1min = 60000
-    @Scheduled(cron = "* * * * * * ")
+    //8h30 de matin chaque SUN
+    @Scheduled(cron = "0 30 8 * * SUN ")
     public void alert() {
         log.info("alert planifiée");
     }
